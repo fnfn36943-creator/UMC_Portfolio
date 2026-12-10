@@ -19,7 +19,7 @@
 | R11 | 모션 축소 | [Phase 3](phase_3_ui.md)에 3단계 선택과 OS 설정 복귀를, [Phase 4](phase_4.md)에 우선순위와 렌더링 동작을, [Phase 5](phase_5.md)에 복원 및 OS 설정 변경 검증을 명시했다. |
 | R12 | 포인터·모바일·WebGL 폴백 | [Phase 4](phase_4.md)에 입력 투과, 모바일 DPR 제한, 컨텍스트 손실과 셰이더 오류의 폴백 전환 경로를 명시했다. |
 | R13 | 배포와 메타데이터 | [Phase 5](phase_5.md)의 Vercel 빌드 기준을 Node.js 24에 맞췄다. 공개 URL과 OG 이미지는 출시 전에 확정한다. |
-| R14 | 번들 및 출시 QA | [Phase 5](phase_5.md)에 초기 JS 집계 범위, Lighthouse 반복 측정 조건, iOS Safari 스크롤 합격 기준을 명시했다. |
+| R14 | 번들 및 출시 QA | [Phase 5](phase_5.md)에 초기 JS 집계 범위, Lighthouse 반복 측정 조건, iOS Safari 스크롤 합격 기준을 명시했다. 합성된 배경과 텍스트 대비는 화면 너비와 배경 상태별로 별도 검증한다. |
 
 ## 구현과 검증 순서
 

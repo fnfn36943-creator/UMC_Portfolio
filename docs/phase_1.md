@@ -31,11 +31,12 @@
 
 ### 2.1 컬러 시스템
 * **최상단 기본 배경 (Obsidian Black):** `#07070B`
-* **스크롤 하단 목표 배경 (Deep Slate / Midnight):** `#1E2433` ~ `#2A3346` (전 구간 흰색 텍스트 `4.5:1` 이상 명도 대비 유지)
+* **스크롤 하단 목표 배경 (Deep Slate / Midnight):** `#1E2433` ~ `#2A3346`
 * **유리 표면 (Liquid Glass Surface):** `rgba(255, 255, 255, 0.035)` ~ `rgba(255, 255, 255, 0.065)`
 * **기본 텍스트 (Primary Text):** `#F4F4F5` (Zinc-100)
 * **보조 텍스트 (Secondary Text):** `#A1A1AA` (Zinc-400)
 * **포인트 컬러 (Accent):** `#38BDF8` (Cyan-400) / `#818CF8` (Iris-400)
+* **텍스트 명도 대비:** 스크롤 전 구간에서 제목, 본문, 보조 문구, 링크, 헤더와 카드의 텍스트는 실제로 합성된 배경과 `4.5:1` 이상의 대비를 유지한다. 측정 및 조정 방법은 [Phase 5의 배경 대비 검증](phase_5.md#43-배경-대비-검증)을 따른다.
 
 ### 2.2 타이포그래피 및 레이아웃
 * **폰트 로딩 전략:** `index.html`에서 `Pretendard` dynamic subset과 Google Fonts(`Plus Jakarta Sans`, `JetBrains Mono`)를 로드하고 시스템 대체 폰트 폴백을 지정한다.
