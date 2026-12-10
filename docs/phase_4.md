@@ -2,13 +2,13 @@
 
 | 항목 | 내용 |
 | :--- | :--- |
-| **문서 버전** | v2.0 (커스텀 GLSL 셰이더 · 포인터 투과 · 모바일 분기 · 모션 축소 GPU 정지 `R11`~`R12` 반영) |
+| **문서 버전** | v2.1 |
 | **목표** | 커스텀 GLSL 셰이더 3D 리퀴드 웨이브 배경, 스크롤 명도 연동, 포인터 투과 추적, 모바일·WebGL 폴백 및 모션 축소 제어 구현 |
 | **전제 조건** | Phase 3 정적 UI, 전용 로딩 페이지(`Preloader`) 및 `useReducedMotionPref` 훅 완료 |
 
 ---
 
-## 1. 커스텀 GLSL 셰이더 3D 배경 설계 (`LiquidWaveCanvas.tsx`, `D1-B`, `D5-A`)
+## 1. 커스텀 GLSL 셰이더 3D 배경 설계 (`LiquidWaveCanvas.tsx`)
 
 * **레이어 분리 및 이벤트 투과 (`R12`):**
   * 캔버스 래퍼는 `fixed inset-0 z-0 pointer-events-none aria-hidden="true"`로 고정하여 전경의 카드 클릭·텍스트 선택·스크롤을 절대 가로채지 않는다.
@@ -18,16 +18,17 @@
   * `uPointer`: 정규화된 커서 좌표 (`vec2`)
   * `uScrollProgress`: 페이지 전체 스크롤 진행률(`0.0 ~ 1.0`). 프래그먼트 셰이더에서 최상단 옵시디언 블랙(`#07070B`)부터 하단부 딥 슬레이트(`#1E2433` ~ `#2A3346`) 및 시안·인디고 확산 광원으로 배경 명도를 실시간 보간한다.
   * `uResolution`: 뷰포트 해상도 비율 보정 값
-* **로딩 페이지 해제 연동:** 셰이더 첫 프레임 렌더링 직후 `onReady` 콜백을 호출해 `Preloader`를 해제한다.
+* **배경 준비 신호:** CSS 배경을 표시하며 3D 청크를 로드한다. 셰이더가 정상 렌더링한 첫 프레임 또는 확정된 정적 폴백의 마운트 후 `onReady`를 호출한다. 최초로 도달한 유효 신호를 사용하고, 본문 표시 시점은 [Phase 3의 로딩 계약](phase_3_ui.md)을 따른다.
 
 ---
 
-## 2. 모바일 분기 및 WebGL 폴백 정책 (`R12`, `D7-A`)
+## 2. 모바일 분기 및 WebGL 폴백 정책 (`R12`)
 
-* **터치 디바이스 분기 (`D7-A`):**
+* **터치 디바이스 분기:**
   * `window.matchMedia("(pointer: coarse)")` 감지 시 `window` 포인터 추적 리스너를 등록하지 않고, `<Canvas dpr={[1, 1.5]}>` 제한 하에 자동 유영하는 저부하 GLSL 셰이더만 구동한다.
 * **WebGL 실패 및 미지원 폴백:**
-  * 초기 마운트 시 WebGL 컨텍스트 가용성을 확인하고, 미지원 환경이거나 `webglcontextlost`·셰이더 컴파일 오류가 발생하면 `BackgroundLayer`의 `ErrorBoundary`가 이를 포착해 즉시 `StaticLiquidBackground`(스크롤 명도 보간 CSS 그라데이션)로 전환하며 로딩 페이지를 정상 종료한다.
+  * 초기 컨텍스트가 없거나 렌더러 생성에 실패하면 `StaticLiquidBackground`로 전환한다. `ErrorBoundary`는 자식 렌더링과 지연 청크 로딩의 예외를 처리한다.
+  * 실제 캔버스의 `webglcontextlost` 이벤트와 Three.js의 `renderer.debug.onShaderError` 콜백은 `BackgroundLayer`에 실패를 직접 알린다. 셰이더 오류 확인을 빌드에서도 활성화한다. 실패 상태가 되면 해당 세션의 페이지에서 3D 레이어를 언마운트하고 스크롤 명도 보간 CSS 배경을 사용한다. 본문이 이미 표시됐다면 배경만 교체한다.
 
 ---
 
@@ -35,9 +36,9 @@
 
 * **우선순위 규칙:** 사용자 수동 저장값(`"reduce"` / `"no-preference"`)이 OS `prefers-reduced-motion` 설정보다 항상 우선하며, 저장값이 `"system"`일 때만 OS 설정을 따른다.
 * **영역별 모션 축소 동작 기준:**
-  1. **3D GLSL 캔버스:** `useFrame` 조기 반환에 그치지 않고 R3F `<Canvas frameloop="demand">`로 전환해 GPU 연속 렌더 루프를 완전히 정지한다. 단, 스크롤 위치에 따른 배경 명도 보간(`uScrollProgress`)은 정적 상태에서도 반영한다.
-  2. **전경 UI (`MotionConfig`):** 최상단 `<MotionConfig reducedMotion={effectiveReducedMotion ? "always" : "user"}>`를 적용해 Hero 순차 등장, 스크롤 진행선 확장, 카드 호버 부상, 헤더 슬라이드 효과를 즉시 정지/단순화한다.
-  3. **로딩 및 토스트 전환:** 페이드·블러 트랜지션 시간을 제거해 즉시 전환한다.
+  1. **3D GLSL 캔버스:** `<Canvas frameloop="demand">`로 전환하고 `uTime` 증가와 포인터 추적을 중지한다. 스크롤·리사이즈로 유니폼 값이 직접 변경되면 `invalidate()`를 호출해 필요한 프레임만 요청한다.
+  2. **전경 UI (`MotionConfig`):** `<MotionConfig reducedMotion={effectiveReducedMotion ? "always" : "never"}>`에 계산된 상태를 전달한다. 모션 축소 시 Hero 콘텐츠와 타임라인 진행선을 최종 상태로 표시하고, 카드 호버 이동을 생략하며, 헤더 표시 상태는 즉시 전환한다. 블러·불투명도 등 Motion이 자동으로 생략하지 않는 효과와 CSS 전환도 같은 상태를 기준으로 생략한다.
+  3. **로딩 및 토스트 전환:** 페이드·블러 트랜지션 시간을 제거해 즉시 전환한다. 토스트가 표시되는 시간은 3초다.
 
 ---
 

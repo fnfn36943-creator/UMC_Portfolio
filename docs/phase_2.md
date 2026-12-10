@@ -2,14 +2,15 @@
 
 | 항목 | 내용 |
 | :--- | :--- |
-| **문서 버전** | v2.0 (환경 정합성 `R02`~`R05` 및 단일 스토리지 키 확정 반영) |
+| **문서 버전** | v2.1 |
 | **목표** | Vite + React + TypeScript 엄격 환경 정비, Tailwind CSS v4 플러그인 연결, `useLocalStorage` 자가 복구 훅 및 단계별 빌드 경계 구축 |
 
 ---
 
 ## 1. 실행 환경 및 빌드 설정 기준 (`R02`, `R03`)
 
-* **런타임 및 패키지 명령:** Node.js `v20 LTS` 이상 환경에서 기존 워크스페이스 기준 `npm ci`로 의존성을 고정 설치하며, `npm run dev`(개발), `npm run lint`(정적 분석), `npm run build`(프로덕션 번들)가 각 단계마다 독립적으로 통과해야 한다.
+* **런타임:** 로컬과 Vercel 빌드에 Node.js `24.x` LTS를 사용한다. `package.json`의 `engines.node`도 `24.x`로 지정한다. [Vercel 런타임 변경 공지](https://vercel.com/changelog/node-js-20-is-being-deprecated)
+* **최초 환경 구축:** 기존 `docs/`가 있는 저장소 루트에 Vite React TypeScript 프로젝트의 소스와 설정을 구성한다. `package.json`에 의존성과 `dev`, `lint`, `build`, `preview` 스크립트를 정의한 뒤 `npm install`로 `package-lock.json`을 생성하고 두 파일을 커밋한다. 이후 새 체크아웃에서는 `npm ci`를 사용한다. 각 단계에서 `npm run dev`로 첫 화면을 확인하고 `npm run lint`와 `npm run build`를 통과시킨다.
 * **Vite 설정 (`vite.config.ts`):** `@tailwindcss/vite` 플러그인을 정식 등록해 Tailwind v4 `@theme` 및 유틸리티 클래스가 정상 컴파일되도록 연결한다.
 * **CSS 진입점 통일:** `src/main.tsx`가 참조하는 `src/index.css`를 단일 스타일 진입점으로 유지해 경로 불일치를 방지한다.
 * **TypeScript 엄격 검사 (`tsconfig.app.json`):** `"strict": true`와 `"verbatimModuleSyntax": true`를 준수하며, 모든 타입 전용 import는 반드시 `import type` 구문을 사용한다.
@@ -65,11 +66,11 @@ src/
 
 | Key | 허용 타입 및 값 | 기본값 | 복원 및 오류 처리 정책 |
 | :--- | :--- | :--- | :--- |
-| `portfolio_reduced_motion` | `"system" \| "reduce" \| "no-preference"` | `"system"` | • 인라인 초기값 참조를 `useRef`로 고정해 불필요한 재실행 방지<br>• 연속 함수형 업데이트(`prev => next`) 시 최신 상태를 보장<br>• 레거시 `boolean` 값은 대응 문자열로 마이그레이션하고, 손상된 JSON·허용 외 값은 `"system"`으로 자가 복구<br>• 스토리지 쓰기 차단(시크릿 모드 등) 시 예외를 삼키고 세션 메모리 상태로 동작 유지 |
+| `portfolio_reduced_motion` | `"system" \| "reduce" \| "no-preference"` | `"system"` | • 인라인 초기값 참조를 `useRef`로 고정해 불필요한 재실행 방지<br>• 연속 함수형 업데이트(`prev => next`) 시 최신 상태 보장<br>• 레거시 `true`는 `"reduce"`, `false`는 `"no-preference"`로 변환하고, 손상된 JSON·허용 외 값은 `"system"`으로 복구해 저장 가능한 경우 다시 기록<br>• 저장소 읽기·쓰기 차단 시 기본값 또는 세션 메모리 값으로 동작 유지 |
 
 ---
 
 ## 4. 단계별 독립 빌드 경계 (`R05`)
 
-* **Phase 3 (정적 UI 단계):** `BackgroundLayer`는 CSS 정적 리퀴드 배경(`StaticLiquidBackground`)만 렌더링하며, 이 상태에서 `npm run lint`와 `npm run build`가 독립적으로 통과해야 한다.
-* **Phase 4 (인터랙션 연동 단계):** `BackgroundLayer` 내부에 `React.lazy` 기반 `LiquidWaveCanvas`, `<Suspense fallback={<StaticLiquidBackground />}>`, WebGL 오류 포착용 `ErrorBoundary`를 연결해 상위 섹션 수정 없이 3D 배경을 활성화한다.
+* **Phase 3 (정적 UI 단계):** `BackgroundLayer`는 `StaticLiquidBackground`만 렌더링하고 마운트 후 `onReady`를 호출한다. 이 상태에서 `npm run lint`와 `npm run build`가 독립적으로 통과해야 한다.
+* **Phase 4 (인터랙션 연동 단계):** 같은 `onReady` 계약을 유지한다. `React.lazy`와 `Suspense`로 3D 배경을 로드한다. 임시 정적 배경은 로딩 중의 표시를 맡고, 3D 렌더가 실패하면 확정된 정적 폴백이 `onReady`를 호출한다. 실패 유형별 처리는 [Phase 4](phase_4.md)를 따른다.
