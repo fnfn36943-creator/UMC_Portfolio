@@ -48,7 +48,7 @@
 | 섹션 | 주요 구성 요소 | 인터랙션 및 상태 연동 |
 | :--- | :--- | :--- |
 | **Preloader (로딩 페이지)** | 미니멀 브랜드 심볼 / 초기 준비 인디케이터 | 배경과 폰트 준비 절차 완료 시 전환. `2.5초` 도달 시 즉시 해제 |
-| **Header (Floating Nav)** | 중앙 메뉴(`About`, `Projects`, `Contact`), `Reduce Motion` 토글 | 스크롤 방향 감지 숨김/노출(키보드 포커스 중 숨김 방지), `portfolio_reduced_motion` 저장 |
+| **Header (Floating Nav)** | 중앙 메뉴(`About`, `Projects`, `Contact`), 3단계 모션 선택 | 스크롤 방향 감지 숨김/노출(키보드 포커스 중 숨김 방지), `portfolio_reduced_motion` 저장 |
 | **Hero** | 중앙 대형 타이틀 + 중앙 플로팅 대표 프로젝트 쇼케이스 카드 (`featured` 존재 시) | 타이포그래피 순차 등장, 배경 GLSL 리본 마우스·스크롤 반응 |
 | **About & Skills** | 스크롤 연동 경력 타임라인 + 핵심 기술 스택 태그 | 스크롤 진행률 연동 타임라인 확장 및 배경 명도 점진 상승 |
 | **Projects** | 중앙 정렬 무경계 리퀴드 글래스 프로젝트 카드 그리드 | 카드 클릭 시 데모/GitHub 새 탭 이동, 비공개 프로젝트 클릭 시 안내 토스트 노출 |
@@ -60,4 +60,4 @@
 
 * **모션 축소 우선순위:** `portfolio_reduced_motion` 저장값(`"system" | "reduce" | "no-preference"`)이 사용자 수동 선택이면 최우선 적용하고, `"system"`일 때만 OS `prefers-reduced-motion`을 따른다. 축소 활성 시 3D 렌더 루프(`frameloop="demand"`)와 전경 애니메이션을 즉시 정지한다.
 * **모바일 및 WebGL 폴백:** 터치 디바이스(`(pointer: coarse)`)에서는 포인터 추적을 비활성화하고 `dpr` 상한을 `1.5`로 제한한 저부하 자동 흐름 셰이더를 유지하며, WebGL 미지원·초기화 실패 시 정적 CSS 리퀴드 그라데이션 배경으로 자동 전환한다.
-* **시맨틱 키보드 접근성:** 모든 카드 액션과 토글은 시맨틱 `<button>` 또는 `<a>`로 구현하고 명확한 포커스 표시와 `aria-pressed`, `aria-live="polite"` 속성을 제공한다.
+* **시맨틱 키보드 접근성:** 카드 액션에는 `<button>` 또는 `<a>`를 사용한다. 모션 선택에 접근 가능한 이름과 선택 상태를 제공하고, 모든 컨트롤에 명확한 포커스 표시를 적용한다. 토스트는 `aria-live="polite"`로 전달한다.
