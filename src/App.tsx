@@ -11,7 +11,7 @@ import BackgroundLayer from "./components/background/BackgroundLayer";
 import FloatingNav from "./components/common/FloatingNav";
 import MotionSettings from "./components/common/MotionSettings";
 import Preloader from "./components/common/Preloader";
-import Toast, { toastLifetime } from "./components/common/Toast";
+import Toast from "./components/common/Toast";
 import HeroSection from "./components/sections/HeroSection";
 import AboutSection from "./components/sections/AboutSection";
 import ProjectsSection from "./components/sections/ProjectsSection";
@@ -77,7 +77,7 @@ export default function App() {
   }, [ready]);
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(null), toastLifetime);
+    const timer = setTimeout(() => setToast(null), 3000);
     return () => clearTimeout(timer);
   }, [toast]);
   function notify(message: string) {
@@ -103,7 +103,7 @@ export default function App() {
             <ContactSection notify={notify} />
           </main>
         </div>
-        <Toast item={toast} reduced={motion.reduced} />
+        <Toast item={toast} />
       </div>
     </MotionConfig>
   );

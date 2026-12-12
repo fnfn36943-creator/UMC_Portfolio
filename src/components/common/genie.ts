@@ -5,15 +5,12 @@ function smooth(value: number) {
   return t * t * (3 - 2 * t);
 }
 
-// Only the visual copy bends. The original keeps its accessibility semantics.
-function createSlices(panel: HTMLElement, trigger?: HTMLElement) {
+// Only the visual copy bends. The native popover owns focus and dismissal.
+function createSlices(panel: HTMLElement, trigger: HTMLElement) {
   const bounds = panel.getBoundingClientRect();
-  const button = trigger?.getBoundingClientRect();
-  const anchorX = button
-    ? button.left + button.width / 2 - bounds.left
-    : bounds.width / 2;
-  const anchorY =
-    (button ? button.top + button.height / 2 : window.innerHeight) - bounds.top;
+  const button = trigger.getBoundingClientRect();
+  const anchorX = button.left + button.width / 2 - bounds.left;
+  const anchorY = button.top + button.height / 2 - bounds.top;
   const layer = document.createElement("div");
   layer.inert = true;
   layer.className = "genie-layer";
@@ -41,15 +38,10 @@ function createSlices(panel: HTMLElement, trigger?: HTMLElement) {
     layer.append(strip);
     return strip;
   });
-  if (trigger) trigger.after(layer);
-  else {
-    // The toast's translated live region would offset a fixed descendant.
-    layer.style.zIndex = "50";
-    document.body.append(layer);
-  }
+  trigger.after(layer);
 
   function paint(progress: number) {
-    // The lower edge contracts first, then the top follows it into the anchor.
+    // The lower edge contracts first, then the top follows it into the button.
     function edge(row: number) {
       const delay = (1 - row) * 0.47;
       const pinch = smooth((progress - delay) / 0.53);
@@ -72,47 +64,6 @@ function createSlices(panel: HTMLElement, trigger?: HTMLElement) {
     });
   }
   return { paint, remove: () => layer.remove() };
-}
-
-export function animateToast(
-  message: HTMLElement,
-  start: number,
-  lifetime: number,
-) {
-  let frame = 0;
-  let timer = 0;
-  let slices: ReturnType<typeof createSlices> | undefined;
-  function restore() {
-    slices?.remove();
-    slices = undefined;
-    message.style.removeProperty("opacity");
-  }
-  function paint() {
-    const elapsed = performance.now() - start;
-    const remaining = lifetime - elapsed;
-    if (elapsed >= duration && remaining > duration) {
-      restore();
-      timer = window.setTimeout(paint, remaining - duration);
-      return;
-    }
-    if (remaining <= 0) {
-      slices?.remove();
-      message.style.opacity = "0";
-      return;
-    }
-    slices ??= createSlices(message);
-    message.style.opacity = "0";
-    slices.paint(1 - Math.min(elapsed, remaining) / duration);
-    frame = requestAnimationFrame(paint);
-  }
-  paint();
-  window.addEventListener("resize", restore);
-  return () => {
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    window.removeEventListener("resize", restore);
-    restore();
-  };
 }
 
 export function attachGenie(panel: HTMLElement, trigger: HTMLElement) {
