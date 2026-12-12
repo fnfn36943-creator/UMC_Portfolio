@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@theme {
+  --color-obsidian: #07070b;
+  --font-sans: "Plus Jakarta Sans", "Pretendard Variable", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+body {
+  color: #f4f4f5;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 70%, #16406488, transparent 48%),
+    radial-gradient(ellipse at 90% 20%, #3b337988, transparent 45%),
+    linear-gradient(#07070b, #12152a);
+}
+.liquid-glass {
+  background: linear-gradient(130deg, #ffffff10, #ffffff09), #07091677;
+  backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 12px 42px #03051738;
+}
+.floating {
+  position: fixed;
+  z-index: 40;
+  top: clamp(18px, 4vh, 40px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  gap: 12px 22px;
+  border-radius: 32px;
+  padding: 10px 12px 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.motion-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff0e;
+  border-radius: 24px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+.motion-picker svg {
+  color: #b4ceff;
+}
+select {
+  appearance: none;
+  field-sizing: content;
+  color-scheme: dark;
+  text-align: center;
+}
+option {
+  background: #161b2d;
+}
+a:hover,
+button:hover {
+  color: #b9dfff;
+}
+section {
+  scroll-margin-top: var(--nav-height, 110px);
+  padding: 80px 0;
+}
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 140px 0;
+}
+h1 {
+  font-size: min(12vw, 139px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  text-align: center;
+  padding-right: 0.07em;
+  text-shadow: 0 6px 50px #06061677;
+}
+h1 span {
+  font-size: 1.58em;
+  letter-spacing: -0.035em;
+}
+.down {
+  position: absolute;
+  bottom: 6svh;
+  border-radius: 50%;
+  padding: 12px;
+  background: #ffffff0a;
+  box-shadow: inset 0 1px #ffffff38;
+}
+h2 {
+  text-align: center;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin-bottom: 48px;
+}
+#about {
+  min-height: 95svh;
+}
+.thumb {
+  background: linear-gradient(135deg, #232848, #11131d);
+  aspect-ratio: 16/9;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.timeline {
+  position: relative;
+  text-align: left;
+  padding-left: 24px;
+  margin: 40px 0;
+}
+.timeline li + li {
+  margin-top: 20px;
+}
+@media (max-width: 480px) {
+  .floating {
+    font-size: 12px;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+  .motion-picker {
+    font-size: 12px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .floating > div {
+    gap: 10px;
+  }
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #2a3346;
+  opacity: calc(var(--scroll, 0) * 0.7);
+}
+.floating.hidden-nav:not(:focus-within) {
+  transform: translateY(-180%);
+}
+.floating:focus-within {
+  transition: none !important;
+}
+.progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #7dd3fc;
+  transform-origin: top;
+}
+[data-reduced="true"] .progress {
+  transform: none !important;
+}
+[data-reduced="false"] .floating,
+[data-reduced="false"] #projects .liquid-glass {
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+[data-reduced="false"] #projects .liquid-glass:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px #ffffff70,
+    0 12px 40px #07070b55;
+}
+@keyframes enter {
+  from {
+    filter: blur(16px);
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+[data-ready="true"][data-reduced="false"] .hero h1 {
+  animation: enter 0.72s both;
+}
+[data-ready="true"][data-reduced="false"] .hero .liquid-glass {
+  animation: enter 0.6s 0.4s both;
+}
