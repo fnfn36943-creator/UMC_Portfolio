@@ -31,11 +31,16 @@ src/
 │   ├── common/
 │   │   ├── Preloader.tsx          # 전용 초기 로딩 페이지 (스켈레톤 미사용, 최대 2.5초 가드)
 │   │   ├── GlassCard.tsx          # 무경계 고투명 리퀴드 글래스 컨테이너 공용 컴포넌트
-│   │   ├── FloatingNav.tsx        # 슬림 상단 중앙 플로팅 네비게이션 + 모션 선택
+│   │   ├── FloatingNav.tsx        # 상단 중앙 섹션 탐색
+│   │   ├── MotionSettings.tsx     # 오른쪽 하단 고정 버튼과 모션 선택 패널
 │   │   └── Toast.tsx              # 하단 중앙 플로팅 알림 토스트 (aria-live="polite")
 │   └── sections/
-│       ├── HeroSection.tsx        # 중앙 대형 타이틀 + 플로팅 대표 프로젝트 카드
-│       ├── AboutSection.tsx       # 스크롤 연동 경력 타임라인 + 기술 스택
+│       ├── HeroSection.tsx        # 이름, 역할, 한 줄 소개, 스크롤 안내
+│       ├── AboutSection.tsx       # 자기소개와 여섯 키워드
+│       ├── PhilosophySection.tsx  # 개발 철학
+│       ├── ExperienceSection.tsx  # 활동, 리더십과 수상
+│       ├── SkillsSection.tsx      # 기술과 학습 분야
+│       ├── BeyondSection.tsx      # 취미, 목표, My Color
 │       ├── ProjectsSection.tsx    # 무경계 글래스 프로젝트 그리드 (외부 링크 / 토스트 안내)
 │       └── ContactSection.tsx     # 이메일 원클릭 복사(실패 폴백 포함) 및 소셜 링크
 ├── data/
@@ -56,9 +61,9 @@ src/
 ## 3. 전역 데이터 및 상태 계약 (`R03`, `R04`)
 
 ### 3.1 정적 도메인 타입 (`src/types/portfolio.ts`)
-* `Project`: `id`, `title`, `tagline`, `period`, `techStack`, `thumbnailUrl`, `thumbnailAlt`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
+* `Project`: `id`, `title`, `subtitle?`, `tagline`, `period?`, `techStack`, `thumbnailUrl?`, `thumbnailAlt?`, `contribution?`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
 * `CareerItem`: `id`, `period`, `role`, `organization`, `summary`
-* `SkillGroup`: `category("Core" | "Interaction & 3D" | "Tools & Workflow")`, `skills(string[])`
+* `SkillGroup`: `category(string)`, `skills(string[])`
 * `ReducedMotionPreference`: `"system" | "reduce" | "no-preference"`
 * `ToastItem`: `id(number)`, `message(string)`, `tone("info" | "success" | "warning")`
 
