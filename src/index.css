@@ -138,14 +138,6 @@ h1 span {
   font-size: 1.58em;
   letter-spacing: -0.035em;
 }
-.down {
-  position: absolute;
-  bottom: 6svh;
-  border-radius: 50%;
-  padding: 12px;
-  background: #ffffff0a;
-  box-shadow: inset 0 1px #ffffff38;
-}
 h2 {
   text-align: center;
   font-size: clamp(36px, 6vw, 68px);
