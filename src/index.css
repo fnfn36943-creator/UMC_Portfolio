@@ -152,7 +152,7 @@ section {
   animation: scroll-drift 2s ease-in-out infinite;
 }
 [data-ready="true"][data-reduced="false"] .scroll-cue path {
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 2;
   animation: draw-shaft 2s ease-in-out infinite;
 }
 [data-ready="true"][data-reduced="false"] .scroll-cue .scroll-wings path {
@@ -166,7 +166,8 @@ section {
   48%, 100% { stroke-dashoffset: 0; }
 }
 @keyframes draw-wings {
-  0%, 47% { stroke-dashoffset: 1; }
+  0%, 48% { stroke-dashoffset: 1; opacity: 0; }
+  51% { opacity: 1; }
   66%, 100% { stroke-dashoffset: 0; }
 }
 @keyframes scroll-drift {
