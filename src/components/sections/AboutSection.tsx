@@ -10,7 +10,12 @@ export default function AboutSection() {
   });
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <section ref={section} id="about" className="max-w-2xl mx-auto text-center">
+    <section
+      ref={section}
+      id="about"
+      tabIndex={-1}
+      className="max-w-2xl mx-auto text-center"
+    >
       <h2>About & Skills</h2>
       {introduction && <p>{introduction}</p>}
       {career.length > 0 && (

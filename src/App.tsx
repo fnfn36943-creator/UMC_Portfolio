@@ -1,6 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useReducedMotionPref } from "./hooks/useReducedMotionPref";
+import { useAboutScroll } from "./hooks/useAboutScroll";
 import type { ToastItem } from "./types/portfolio";
 import BackgroundLayer from "./components/background/BackgroundLayer";
 import FloatingNav from "./components/common/FloatingNav";
@@ -14,6 +15,7 @@ import ContactSection from "./components/sections/ContactSection";
 
 export default function App() {
   const motion = useReducedMotionPref();
+  const scrollToAbout = useAboutScroll(motion.reduced);
   const [background, setBackground] = useState(false);
   const [fonts, setFonts] = useState(false);
   const [expired, setExpired] = useState(false);
@@ -83,7 +85,7 @@ export default function App() {
       <div data-reduced={motion.reduced} data-ready={ready}>
         <BackgroundLayer onReady={onReady} reduced={motion.reduced} />
         {!ready && <Preloader />}
-        <div inert={!ready}>
+        <div inert={!ready} onClick={scrollToAbout}>
           <FloatingNav />
           <MotionSettings {...motion} />
           <main className="relative z-10 max-w-5xl mx-auto px-5">
