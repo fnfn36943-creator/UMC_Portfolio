@@ -43,8 +43,8 @@ function ScrollCue() {
         </defs>
         <path pathLength="1" d="M14 2 V50" />
         <g className="scroll-wings">
-          <path pathLength="1" d="M14 50 C12 50 10 44 4 41" />
-          <path pathLength="1" d="M14 50 C16 50 18 44 24 41" />
+          <path pathLength="1" d="M14 50 Q6 49 4 41" />
+          <path pathLength="1" d="M14 50 Q22 49 24 41" />
         </g>
       </svg>
     </a>
