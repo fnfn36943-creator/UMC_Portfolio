@@ -141,52 +141,39 @@ section {
 .scroll-cue[inert] {
   opacity: 0;
 }
-.scroll-cue span {
-  width: 18px;
-  height: clamp(36px, 6svh, 60px);
-  overflow: hidden;
-  /* One silhouette lets the same light sweep cross the shaft and both wings. */
-  clip-path: polygon(
-    8px 0, 10px 0,
-    10px calc(100% - 4px),
-    16.5px calc(100% - 10.5px),
-    100% calc(100% - 9px),
-    50% 100%,
-    0 calc(100% - 9px),
-    1.5px calc(100% - 10.5px),
-    8px calc(100% - 4px)
-  );
+.scroll-cue svg {
+  height: clamp(42px, 6.5svh, 62px);
+  filter: drop-shadow(0 0 3px #8bd8ff66);
 }
 [data-reduced="false"] .scroll-cue {
   transition: opacity 250ms ease-out;
 }
-[data-reduced="true"] .scroll-cue span {
-  background: linear-gradient(#b4ceffbb, #e2f5ff);
+[data-ready="true"][data-reduced="false"] .scroll-cue svg {
+  animation: scroll-drift 2s ease-in-out infinite;
 }
-[data-ready="true"][data-reduced="false"] .scroll-cue span::after {
-  content: "";
-  display: block;
-  height: 100%;
-  background: linear-gradient(#b4ceffbb, #99dbff 72%, #fff);
-  animation: scroll-light 2s infinite;
+[data-ready="true"][data-reduced="false"] .scroll-cue path {
+  stroke-dasharray: 1;
+  animation: draw-shaft 2s ease-in-out infinite;
 }
-[data-ready="true"][data-reduced="false"] .scroll-cue[inert] span::after {
+[data-ready="true"][data-reduced="false"] .scroll-cue .scroll-wings path {
+  animation-name: draw-wings;
+}
+[data-ready="true"][data-reduced="false"] .scroll-cue[inert] :is(svg, path) {
   animation-play-state: paused;
 }
-@keyframes scroll-light {
-  0%, 8% {
-    transform: translateY(-100%);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.35, 0, 0.3, 1);
-  }
-  54%, 70% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  94%, 100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
+@keyframes draw-shaft {
+  0%, 8% { stroke-dashoffset: 1; }
+  48%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes draw-wings {
+  0%, 47% { stroke-dashoffset: 1; }
+  66%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes scroll-drift {
+  0%, 8% { opacity: 0; transform: translateY(0); }
+  22%, 60% { opacity: 1; transform: translateY(0); }
+  74% { opacity: 1; transform: translateY(3px); }
+  95%, 100% { opacity: 0; transform: translateY(6px); }
 }
 h1 {
   font-size: min(12vw, 139px);

@@ -19,7 +19,34 @@ function ScrollCue() {
       inert={!visible}
     >
       SCROLL
-      <span aria-hidden="true" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 28 56"
+        fill="none"
+        stroke="url(#scroll-light)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      >
+        <defs>
+          <linearGradient
+            id="scroll-light"
+            gradientUnits="userSpaceOnUse"
+            x1="14"
+            y1="2"
+            x2="14"
+            y2="50"
+          >
+            <stop stopColor="#b4ceff" stopOpacity=".45" />
+            <stop offset=".7" stopColor="#9dddff" />
+            <stop offset="1" stopColor="#f4fbff" />
+          </linearGradient>
+        </defs>
+        <path pathLength="1" d="M14 2 V50" />
+        <g className="scroll-wings">
+          <path pathLength="1" d="M14 50 C12 50 10 44 4 41" />
+          <path pathLength="1" d="M14 50 C16 50 18 44 24 41" />
+        </g>
+      </svg>
     </a>
   );
 }
