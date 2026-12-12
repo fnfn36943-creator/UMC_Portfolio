@@ -4,6 +4,9 @@
   --font-sans: "Plus Jakarta Sans", "Pretendard Variable", Arial, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
+html:has([data-ready="true"][data-reduced="false"]) {
+  scroll-behavior: smooth;
+}
 body {
   color: #f4f4f5;
   min-width: 0;
