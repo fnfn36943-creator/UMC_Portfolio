@@ -24,7 +24,7 @@ function TimelineProgress({
 export default function ExperienceSection() {
   const section = useRef<HTMLElement>(null);
   return (
-    <section id="experience" ref={section}>
+    <section className="section-screen" id="experience" ref={section}>
       <h2 className="mb-4">Experience</h2>
       <p className="text-center mb-14">{education}</p>
       <div className="experience-grid">

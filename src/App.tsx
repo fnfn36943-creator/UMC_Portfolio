@@ -5,7 +5,8 @@ import BeyondSection from "./components/sections/BeyondSection";
 import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useReducedMotionPref } from "./hooks/useReducedMotionPref";
-import { useAboutScroll } from "./hooks/useAboutScroll";
+import { useSectionScroll } from "./hooks/useSectionScroll";
+import { useScrollReveal } from "./hooks/useScrollReveal";
 import type { ToastItem } from "./types/portfolio";
 import BackgroundLayer from "./components/background/BackgroundLayer";
 import FloatingNav from "./components/common/FloatingNav";
@@ -19,13 +20,14 @@ import ContactSection from "./components/sections/ContactSection";
 
 export default function App() {
   const motion = useReducedMotionPref();
-  const scrollToAbout = useAboutScroll(motion.reduced);
   const [background, setBackground] = useState(false);
   const [fonts, setFonts] = useState(false);
   const [expired, setExpired] = useState(false);
   const [toast, setToast] = useState<ToastItem | null>(null);
   const sequence = useRef(0);
   const ready = expired || (background && fonts);
+  const scrollToSection = useSectionScroll(ready, motion.reduced);
+  useScrollReveal(ready && !motion.reduced);
   const onReady = useCallback(() => setBackground(true), []);
   useEffect(() => {
     const timeout = setTimeout(() => setExpired(true), 2500);
@@ -59,23 +61,6 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    if (!ready || !location.hash) return;
-    const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target?.matches("main section"))
-        target.scrollIntoView({ behavior: "instant" });
-      else {
-        history.replaceState(
-          history.state,
-          "",
-          location.pathname + location.search,
-        );
-        scrollTo(0, 0);
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [ready]);
-  useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(null), toastLifetime);
     return () => clearTimeout(timer);
@@ -89,7 +74,7 @@ export default function App() {
       <div data-reduced={motion.reduced} data-ready={ready}>
         <BackgroundLayer onReady={onReady} reduced={motion.reduced} />
         {!ready && <Preloader />}
-        <div inert={!ready} onClick={scrollToAbout}>
+        <div inert={!ready} onClick={scrollToSection}>
           <FloatingNav />
           <MotionSettings {...motion} />
           <main className="portfolio relative z-10">

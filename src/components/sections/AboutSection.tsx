@@ -32,7 +32,7 @@ const traits = [
 ];
 export default function AboutSection() {
   return (
-    <section id="about" tabIndex={-1}>
+    <section className="section-screen" id="about" tabIndex={-1}>
       <h2>About Me</h2>
       <div className="intro">
         <h3>안녕하세요, 박찬서입니다.</h3>

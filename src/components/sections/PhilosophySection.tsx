@@ -18,7 +18,7 @@ const values = [
 ];
 export default function PhilosophySection() {
   return (
-    <section id="philosophy">
+    <section className="section-screen" id="philosophy">
       <h2>Development Philosophy</h2>
       <ol className="principles">
         {values.map(([title, body], i) => (

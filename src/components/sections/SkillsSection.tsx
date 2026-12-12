@@ -1,7 +1,7 @@
 import { skills } from "../../data/career";
 export default function SkillsSection() {
   return (
-    <section id="skills">
+    <section className="section-screen" id="skills">
       <h2>Skills</h2>
       <div className="skills-list">
         {skills.map((group) => (

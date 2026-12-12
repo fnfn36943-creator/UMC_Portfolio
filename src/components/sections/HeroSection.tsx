@@ -51,7 +51,7 @@ function ScrollCue() {
 
 export default function HeroSection() {
   return (
-    <section className="hero">
+    <section id="hero" className="hero">
       <div className="hero-copy">
         <p className="eyebrow">Creative Developer</p>
         <h1>

@@ -27,15 +27,17 @@ const interests = [
 export default function BeyondSection() {
   return (
     <section id="beyond">
-      <h2>Beyond Code</h2>
-      <ul className="interests">
-        {interests.map(([title, body]) => (
-          <li key={title}>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="section-screen">
+        <h2>Beyond Code</h2>
+        <ul className="interests">
+          {interests.map(([title, body]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="vision">
         <small>My Vision</small>
         <h3>앞으로의 제가 기대됩니다.</h3>

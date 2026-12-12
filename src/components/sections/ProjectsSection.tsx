@@ -63,7 +63,7 @@ function ProjectCard({
 export default function ProjectsSection({ notify }: { notify: () => void }) {
   return (
     ordered.length > 0 && (
-      <section id="projects">
+      <section className="section-screen" id="projects">
         <h2>Projects</h2>
         <div className="project-grid">
           {ordered.map((p) => (

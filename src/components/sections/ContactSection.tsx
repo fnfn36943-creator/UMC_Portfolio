@@ -20,7 +20,10 @@ export default function ContactSection({
     }
   }
   return email || github || blog ? (
-    <section id="contact" className="max-w-xl mx-auto text-center">
+    <section
+      id="contact"
+      className="section-screen max-w-xl mx-auto text-center"
+    >
       <h2>Let’s Connect</h2>
       <h3>“그 사람이랑 함께 있으면 편안하고 믿음이 가.”</h3>
       <p className="my-7">
