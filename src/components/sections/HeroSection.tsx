@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { projects } from "../../data/projects";
-import { ProjectCard } from "./ProjectsSection";
 
 function ScrollCue() {
   const [visible, setVisible] = useState(() => window.scrollY <= 4);
@@ -51,20 +49,20 @@ function ScrollCue() {
   );
 }
 
-export default function HeroSection({ notify }: { notify: () => void }) {
-  const featured = projects.find((project) => project.featured);
+export default function HeroSection() {
   return (
     <section className="hero">
-      <h1>
-        INTERACTIVE
-        <br />
-        <span>DEV</span>
-      </h1>
-      {featured && (
-        <div className="max-w-md mt-10">
-          <ProjectCard project={featured} notify={notify} loading="eager" />
-        </div>
-      )}
+      <div className="hero-copy">
+        <p className="eyebrow">Creative Developer</p>
+        <h1>
+          PARK <br />
+          CHAN SEO
+        </h1>
+        <p className="tagline">
+          호기심으로 시작하고, <wbr />
+          창의력으로 나만의 길을 만들어갑니다.
+        </p>
+      </div>
       <ScrollCue />
     </section>
   );

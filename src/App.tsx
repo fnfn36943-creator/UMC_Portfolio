@@ -1,3 +1,7 @@
+import PhilosophySection from "./components/sections/PhilosophySection";
+import ExperienceSection from "./components/sections/ExperienceSection";
+import SkillsSection from "./components/sections/SkillsSection";
+import BeyondSection from "./components/sections/BeyondSection";
 import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useReducedMotionPref } from "./hooks/useReducedMotionPref";
@@ -79,7 +83,7 @@ export default function App() {
   function notify(message: string) {
     setToast({ id: ++sequence.current, message, tone: "info" });
   }
-  const privateProject = () => notify("비공개 프로젝트입니다");
+  const privateProject = () => notify("공개된 프로젝트 링크가 없습니다");
   return (
     <MotionConfig reducedMotion={motion.reduced ? "always" : "never"}>
       <div data-reduced={motion.reduced} data-ready={ready}>
@@ -89,9 +93,13 @@ export default function App() {
           <FloatingNav />
           <MotionSettings {...motion} />
           <main className="relative z-10 max-w-5xl mx-auto px-5">
-            <HeroSection notify={privateProject} />
+            <HeroSection />
             <AboutSection />
+            <PhilosophySection />
+            <ExperienceSection />
+            <SkillsSection />
             <ProjectsSection notify={privateProject} />
+            <BeyondSection />
             <ContactSection notify={notify} />
           </main>
         </div>

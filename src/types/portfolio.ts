@@ -1,11 +1,13 @@
 export type Project = {
   id: string;
   title: string;
+  subtitle?: string;
   tagline: string;
-  period: string;
+  period?: string;
+  contribution?: string;
   techStack: string[];
-  thumbnailUrl: string;
-  thumbnailAlt: string;
+  thumbnailUrl?: string;
+  thumbnailAlt?: string;
   featured?: boolean;
   links: { demo?: string; github?: string };
 };
@@ -17,7 +19,7 @@ export type CareerItem = {
   summary: string;
 };
 export type SkillGroup = {
-  category: "Core" | "Interaction & 3D" | "Tools & Workflow";
+  category: string;
   skills: string[];
 };
 export type ReducedMotionPreference = "system" | "reduce" | "no-preference";

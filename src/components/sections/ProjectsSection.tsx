@@ -1,69 +1,73 @@
 import { useState } from "react";
 import type { Project } from "../../types/portfolio";
 import { projects } from "../../data/projects";
-import GlassCard from "../common/GlassCard";
-export function ProjectCard({
+
+const featured = projects.find((project) => project.featured);
+const ordered = featured
+  ? [featured, ...projects.filter((p) => p !== featured)]
+  : projects;
+function ProjectCard({
   project,
   notify,
-  loading = "lazy",
 }: {
   project: Project;
   notify: () => void;
-  loading?: "lazy" | "eager";
 }) {
   const [broken, setBroken] = useState(false);
   const url = project.links.demo || project.links.github;
-  const content = (
-    <>
-      <div className="thumb">
-        {!broken && project.thumbnailUrl && (
-          <img
-            src={project.thumbnailUrl}
-            alt={project.thumbnailAlt}
-            loading={loading}
-            decoding="async"
-            onError={() => setBroken(true)}
-          />
+  const lead = project === featured;
+  return (
+    <article className={lead ? "liquid-glass featured" : "liquid-glass"}>
+      {project.thumbnailUrl && (
+        <div className="thumb">
+          {!broken && (
+            <img
+              src={project.thumbnailUrl}
+              alt={project.thumbnailAlt ?? ""}
+              loading="lazy"
+              decoding="async"
+              onError={() => setBroken(true)}
+            />
+          )}
+        </div>
+      )}
+      <div className="project-copy">
+        {lead && (
+          <small>
+            Featured{project.subtitle ? " · " + project.subtitle : " Project"}
+          </small>
+        )}
+        <h3>
+          {url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {project.title} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <button onClick={notify}>{project.title}</button>
+          )}
+        </h3>
+        {project.period && <small>{project.period}</small>}
+        <p>{project.tagline}</p>
+        {project.contribution && <p>{project.contribution}</p>}
+        {project.techStack.length > 0 && (
+          <ul className="tags">
+            {project.techStack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         )}
       </div>
-      <div className="p-6">
-        <strong className="text-xl">
-          {project.title} {url && "↗"}
-        </strong>
-        <p>{project.tagline}</p>
-        <small>
-          {project.period} · {project.techStack.join(" / ")}
-        </small>
-      </div>
-    </>
-  );
-  return (
-    <GlassCard>
-      {url ? (
-        <a
-          className="block"
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {content}
-        </a>
-      ) : (
-        <button className="w-full text-left" onClick={notify}>
-          {content}
-        </button>
-      )}
-    </GlassCard>
+    </article>
   );
 }
 export default function ProjectsSection({ notify }: { notify: () => void }) {
   return (
-    projects.length > 0 && (
+    ordered.length > 0 && (
       <section id="projects">
         <h2>Projects</h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} notify={notify} />
+        <div className="project-grid">
+          {ordered.map((p) => (
+            <ProjectCard key={p.id} project={p} notify={notify} />
           ))}
         </div>
       </section>

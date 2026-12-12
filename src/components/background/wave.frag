@@ -36,7 +36,8 @@ void main(){
  col += glass*(.14+.86*mask)*(1.-.73*s);
  float peak = max(col.r,max(col.g,col.b));
  float limit = mix(.39,1.25,smoothstep(.21,.43,abs(uv.y-.5)));
- // Soften bright crests behind the title, scroll cue and About heading.
+ // Keep text readable as the rest of the portfolio scrolls over the ribbons.
+ limit = mix(limit, min(limit,.34), smoothstep(.0,.045,s));
  for (int i=0; i<3; i++) {
    vec4 box = uTextBounds[i];
    vec2 gap = max(max(box.xy-uv, uv-box.zw), vec2(0.));

@@ -21,10 +21,19 @@ export default function ContactSection({
   }
   return email || github || blog ? (
     <section id="contact" className="max-w-xl mx-auto text-center">
-      <h2>Contact</h2>
+      <h2>Let’s Connect</h2>
+      <h3>“그 사람이랑 함께 있으면 편안하고 믿음이 가.”</h3>
+      <p className="my-7">
+        누군가 저를 떠올릴 때 이런 생각이 들면 좋겠습니다. 어려울 때 편하게 말을
+        걸 수 있고, 일을 맡기면 마음이 놓이는 친절한 이웃처럼요.
+      </p>
       <GlassCard>
         <div className="p-8 flex flex-wrap justify-center gap-6">
-          {email && <button onClick={copy}>이메일 복사</button>}
+          {email && (
+            <button onClick={copy} className="break-all">
+              {email} · 복사
+            </button>
+          )}
           {github && (
             <a href={github} target="_blank" rel="noopener noreferrer">
               GitHub ↗

@@ -25,7 +25,7 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
     const debug = gl.debug;
     const previous = debug.onShaderError;
     Object.assign(debug, { onShaderError: onFailure });
-    const text = [".hero h1", ".scroll-cue", "#about h2"].map((selector) =>
+    const text = [".hero-copy", ".scroll-cue", "#about"].map((selector) =>
       document.querySelector(selector),
     );
     function update() {

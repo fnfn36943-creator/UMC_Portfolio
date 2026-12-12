@@ -35,7 +35,10 @@ export default function FloatingNav() {
     >
       <div className="flex flex-wrap justify-center gap-4 sm:gap-7">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         {projects.length > 0 && <a href="#projects">Projects</a>}
+        <a href="#beyond">Beyond</a>
         {Object.values(contact).some(Boolean) && <a href="#contact">Contact</a>}
       </div>
     </nav>

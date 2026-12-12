@@ -61,7 +61,7 @@ src/
 ## 3. 전역 데이터 및 상태 계약 (`R03`, `R04`)
 
 ### 3.1 정적 도메인 타입 (`src/types/portfolio.ts`)
-* `Project`: `id`, `title`, `tagline`, `period?`, `techStack`, `thumbnailUrl?`, `thumbnailAlt?`, `contribution?`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
+* `Project`: `id`, `title`, `subtitle?`, `tagline`, `period?`, `techStack`, `thumbnailUrl?`, `thumbnailAlt?`, `contribution?`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
 * `CareerItem`: `id`, `period`, `role`, `organization`, `summary`
 * `SkillGroup`: `category(string)`, `skills(string[])`
 * `ReducedMotionPreference`: `"system" | "reduce" | "no-preference"`
