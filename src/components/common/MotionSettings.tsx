@@ -1,4 +1,6 @@
+import { useLayoutEffect, useRef } from "react";
 import type { ReducedMotionPreference } from "../../types/portfolio";
+import { attachGenie } from "./genie";
 
 const options = [
   ["system", "시스템 설정 따르기"],
@@ -9,13 +11,21 @@ const options = [
 export default function MotionSettings({
   preference,
   setPreference,
+  reduced,
 }: {
   preference: ReducedMotionPreference;
   setPreference: (value: ReducedMotionPreference) => void;
+  reduced: boolean;
 }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (!reduced) return attachGenie(panel.current!, trigger.current!);
+  }, [reduced]);
   return (
     <div className="motion-settings">
       <button
+        ref={trigger}
         type="button"
         className="liquid-glass grid size-12 place-items-center rounded-full"
         popoverTarget="motion-panel"
@@ -35,7 +45,12 @@ export default function MotionSettings({
           <path d="M2 17h18" />
         </svg>
       </button>
-      <div id="motion-panel" popover="auto" className="liquid-glass">
+      <div
+        ref={panel}
+        id="motion-panel"
+        popover="auto"
+        className="motion-panel liquid-glass"
+      >
         <fieldset>
           <legend className="mb-2 px-3 font-semibold">Motion</legend>
           {options.map(([value, label]) => (
