@@ -154,7 +154,9 @@ h2 {
   margin-bottom: 48px;
 }
 #about {
-  min-height: 95svh;
+  min-height: 100dvh;
+  scroll-margin-top: 0;
+  padding-top: max(80px, var(--nav-height, 110px));
 }
 .thumb {
   background: linear-gradient(135deg, #232848, #11131d);
@@ -195,7 +197,9 @@ h2 {
   opacity: calc(var(--scroll, 0) * 0.7);
 }
 .floating.hidden-nav:not(:focus-within) {
-  transform: translateY(-180%);
+  transform: translateY(calc(-100% - 48px));
+  opacity: 0;
+  pointer-events: none;
 }
 .floating:focus-within {
   transition: none !important;
@@ -214,6 +218,7 @@ h2 {
 [data-reduced="false"] #projects .liquid-glass {
   transition:
     transform 0.35s,
+    opacity 0.35s,
     box-shadow 0.35s;
 }
 [data-reduced="false"] #projects .liquid-glass:hover {

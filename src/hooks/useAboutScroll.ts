@@ -24,8 +24,8 @@ export function useAboutScroll(reduced: boolean) {
     if (!section) return;
     event.preventDefault();
     cancel.current?.();
-    const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
-    const top = window.scrollY + section.getBoundingClientRect().top - margin;
+    section.focus({ preventScroll: true });
+    const top = window.scrollY + section.getBoundingClientRect().top;
     if (location.hash !== "#about") history.pushState(null, "", "#about");
 
     const controller = new AbortController();
@@ -36,7 +36,6 @@ export function useAboutScroll(reduced: boolean) {
       onComplete: () => {
         controller.abort();
         cancel.current = null;
-        section.focus({ preventScroll: true });
       },
     });
     const stop = () => {
