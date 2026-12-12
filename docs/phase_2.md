@@ -31,7 +31,8 @@ src/
 │   ├── common/
 │   │   ├── Preloader.tsx          # 전용 초기 로딩 페이지 (스켈레톤 미사용, 최대 2.5초 가드)
 │   │   ├── GlassCard.tsx          # 무경계 고투명 리퀴드 글래스 컨테이너 공용 컴포넌트
-│   │   ├── FloatingNav.tsx        # 슬림 상단 중앙 플로팅 네비게이션 + 모션 선택
+│   │   ├── FloatingNav.tsx        # 상단 중앙 섹션 탐색
+│   │   ├── MotionSettings.tsx     # 오른쪽 하단 고정 버튼과 모션 선택 패널
 │   │   └── Toast.tsx              # 하단 중앙 플로팅 알림 토스트 (aria-live="polite")
 │   └── sections/
 │       ├── HeroSection.tsx        # 중앙 대형 타이틀 + 플로팅 대표 프로젝트 카드

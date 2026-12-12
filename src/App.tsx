@@ -4,6 +4,7 @@ import { useReducedMotionPref } from "./hooks/useReducedMotionPref";
 import type { ToastItem } from "./types/portfolio";
 import BackgroundLayer from "./components/background/BackgroundLayer";
 import FloatingNav from "./components/common/FloatingNav";
+import MotionSettings from "./components/common/MotionSettings";
 import Preloader from "./components/common/Preloader";
 import Toast from "./components/common/Toast";
 import HeroSection from "./components/sections/HeroSection";
@@ -83,7 +84,8 @@ export default function App() {
         <BackgroundLayer onReady={onReady} reduced={motion.reduced} />
         {!ready && <Preloader />}
         <div inert={!ready}>
-          <FloatingNav {...motion} />
+          <FloatingNav />
+          <MotionSettings {...motion} />
           <main className="relative z-10 max-w-5xl mx-auto px-5">
             <HeroSection notify={privateProject} />
             <AboutSection />

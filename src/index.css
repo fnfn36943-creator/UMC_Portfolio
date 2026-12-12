@@ -8,8 +8,7 @@ body {
   color: #f4f4f5;
   min-width: 0;
 }
-button,
-select {
+button {
   cursor: pointer;
 }
 :focus-visible {
@@ -46,30 +45,55 @@ select {
   max-width: calc(100% - 24px);
   gap: 12px 22px;
   border-radius: 32px;
-  padding: 10px 12px 10px 24px;
+  padding: 14px 24px;
   font-size: 14px;
   font-weight: 600;
 }
-.motion-picker {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: #ffffff0e;
-  border-radius: 24px;
-  padding: 9px 13px;
-  font-size: 13px;
+.motion-settings {
+  --right: calc(24px + env(safe-area-inset-right));
+  --bottom: calc(24px + env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 40;
+  right: var(--right);
+  bottom: var(--bottom);
 }
-.motion-picker svg {
-  color: #b4ceff;
-}
-select {
-  appearance: none;
-  field-sizing: content;
+#motion-panel {
+  position: fixed;
+  inset: auto var(--right) calc(var(--bottom) + 60px) auto;
+  margin: 0;
+  width: min(238px, 100vw - var(--right) - 16px);
+  max-height: calc(100dvh - var(--bottom) - 76px);
+  overflow: auto;
+  border: 0;
+  border-radius: 22px;
+  padding: 18px 12px 12px;
+  background-color: #0b1022d9;
+  color: #f4f4f5;
   color-scheme: dark;
-  text-align: center;
 }
-option {
-  background: #161b2d;
+.motion-settings path {
+  transform-origin: center;
+}
+.motion-settings:has(:popover-open) path:first-child {
+  transform: rotate(45deg) translateY(6px);
+}
+.motion-settings:has(:popover-open) path:nth-child(2) {
+  opacity: 0;
+}
+.motion-settings:has(:popover-open) path:last-child {
+  transform: rotate(-45deg) translateY(-6px);
+}
+[data-reduced="false"] .motion-settings path {
+  transition: transform 180ms, opacity 160ms;
+}
+[data-reduced="false"] #motion-panel:popover-open {
+  animation: reveal-panel 180ms ease-out;
+}
+@keyframes reveal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 a:hover,
 button:hover {
@@ -143,12 +167,7 @@ h2 {
   .floating {
     font-size: 12px;
     gap: 8px 12px;
-    padding: 10px 12px;
-  }
-  .motion-picker {
-    font-size: 12px;
-    padding: 8px;
-    gap: 4px;
+    padding: 13px 20px;
   }
   .floating > div {
     gap: 10px;

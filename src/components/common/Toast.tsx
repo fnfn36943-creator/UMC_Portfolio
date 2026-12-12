@@ -4,7 +4,7 @@ export default function Toast({ item }: { item: ToastItem | null }) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50"
+      className="fixed bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-50"
     >
       {item && (
         <p
