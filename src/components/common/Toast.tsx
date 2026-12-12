@@ -9,7 +9,7 @@ export default function Toast({ item }: { item: ToastItem | null }) {
       {item && (
         <p
           key={item.id}
-          className="rounded-full bg-slate-900 px-5 py-3 whitespace-nowrap"
+          className="toast-message rounded-full bg-slate-900 px-5 py-3 whitespace-nowrap"
         >
           {item.message}
         </p>

@@ -418,6 +418,30 @@ main section:not(.hero) p {
     );
   }
 }
+[data-reduced="false"] .toast-message {
+  animation: toast-pop 3s both;
+}
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  9% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  14%,
+  92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
