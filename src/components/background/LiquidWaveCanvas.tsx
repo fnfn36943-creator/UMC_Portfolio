@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Vector2, type ShaderMaterial } from "three";
+import { Vector2, Vector4, type ShaderMaterial } from "three";
 import fragmentShader from "./wave.frag?raw";
 
 type Props = { reduced: boolean; onReady: () => void; onFailure: () => void };
@@ -15,6 +15,7 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
       uScrollProgress: { value: 0 },
       uResolution: { value: new Vector2() },
       uPointer: { value: new Vector2() },
+      uTextBounds: { value: Array.from({ length: 3 }, () => new Vector4()) },
     }),
     [],
   );
@@ -24,17 +25,45 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
     const debug = gl.debug;
     const previous = debug.onShaderError;
     Object.assign(debug, { onShaderError: onFailure });
+    const text = [".hero h1", ".scroll-cue", "#about h2"].map((selector) =>
+      document.querySelector(selector),
+    );
     function update() {
       if (!material.current) return;
       material.current.uniforms.uScrollProgress.value =
         window.scrollY /
         Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      // Match the shader's bottom-left origin, independently of canvas DPR.
+      const bounds: Vector4[] = material.current.uniforms.uTextBounds.value;
+      text.forEach((element, i) => {
+        const rect = element?.getBoundingClientRect();
+        if (
+          !rect ||
+          (i === 1 && window.scrollY > 4) ||
+          rect.bottom < -80 ||
+          rect.top > innerHeight + 80
+        ) {
+          bounds[i].set(-2, -2, -2, -2);
+          return;
+        }
+        bounds[i].set(
+          rect.left / innerWidth,
+          1 - rect.bottom / innerHeight,
+          rect.right / innerWidth,
+          1 - rect.top / innerHeight,
+        );
+      });
       invalidate();
     }
+    const observer = new ResizeObserver(update);
+    text.forEach((element) => {
+      if (element) observer.observe(element);
+    });
     update();
     window.addEventListener("scroll", update);
     window.addEventListener("resize", update);
     return () => {
+      observer.disconnect();
       canvas.removeEventListener("webglcontextlost", onFailure);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);

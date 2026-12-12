@@ -48,6 +48,8 @@ export default function MotionSettings({
       <div
         ref={panel}
         id="motion-panel"
+        role="region"
+        aria-label="모션 설정"
         popover="auto"
         className="motion-panel liquid-glass"
       >

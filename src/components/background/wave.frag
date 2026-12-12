@@ -1,5 +1,6 @@
 uniform float uTime, uScrollProgress;
 uniform vec2 uResolution, uPointer;
+uniform vec4 uTextBounds[3];
 
 vec3 ribbon(vec2 p, float phase, float width, vec3 tint) {
   float t = uTime * .17 + phase;
@@ -35,6 +36,13 @@ void main(){
  col += glass*(.14+.86*mask)*(1.-.73*s);
  float peak = max(col.r,max(col.g,col.b));
  float limit = mix(.39,1.25,smoothstep(.21,.43,abs(uv.y-.5)));
+ // Soften bright crests behind the title, scroll cue and About heading.
+ for (int i=0; i<3; i++) {
+   vec4 box = uTextBounds[i];
+   vec2 gap = max(max(box.xy-uv, uv-box.zw), vec2(0.));
+   float fade = smoothstep(.012,.09,length(gap*uResolution)/min(uResolution.x,uResolution.y));
+   limit = min(limit, mix(i==1 ? .35 : .42, 1.25, fade));
+ }
  col *= min(1.,limit/max(peak,.001));
  gl_FragColor=vec4(col,1.);
 }
