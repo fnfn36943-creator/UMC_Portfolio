@@ -13,6 +13,7 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
     () => ({
       uTime: { value: 0 },
       uScrollProgress: { value: 0 },
+      uSkillsTop: { value: 2 },
       uResolution: { value: new Vector2() },
       uPointer: { value: new Vector2() },
       uTextBounds: { value: Array.from({ length: 3 }, () => new Vector4()) },
@@ -28,8 +29,13 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
     const text = [".hero-copy", ".scroll-cue", "#about"].map((selector) =>
       document.querySelector(selector),
     );
+    const skills = document.getElementById("skills");
     function update() {
       if (!material.current) return;
+      if (skills) {
+        material.current.uniforms.uSkillsTop.value =
+          skills.getBoundingClientRect().top / innerHeight;
+      }
       material.current.uniforms.uScrollProgress.value =
         window.scrollY /
         Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -56,6 +62,7 @@ function Ribbon({ reduced, onReady, onFailure }: Props) {
       invalidate();
     }
     const observer = new ResizeObserver(update);
+    observer.observe(document.body);
     text.forEach((element) => {
       if (element) observer.observe(element);
     });

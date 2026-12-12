@@ -323,7 +323,7 @@ main {
 .eyebrow,
 main small {
   font: 500 14px/1.6 var(--font-mono);
-  color: #bddeff;
+  color: var(--accent-ink, #bddeff);
 }
 .eyebrow {
   letter-spacing: 0.18em;
@@ -348,7 +348,7 @@ main h3 {
   letter-spacing: -0.03em;
 }
 main section:not(.hero) p {
-  color: #e0e6f1;
+  color: var(--body-ink, #e0e6f1);
   line-height: 1.85;
   margin-top: 12px;
   text-wrap: pretty;
@@ -476,21 +476,6 @@ main section:not(.hero) p {
     transform: translateX(100%);
   }
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-[data-reduced="false"] .traits .arrived {
-  animation: rise 0.56s backwards;
-}
-[data-reduced="false"] .traits .arrived:nth-child(3n + 2) {
-  animation-delay: 90ms;
-}
-[data-reduced="false"] .traits .arrived:nth-child(3n + 3) {
-  animation-delay: 180ms;
-}
 .principles li,
 .skills-list > div {
   display: flex;
@@ -500,9 +485,10 @@ main section:not(.hero) p {
 .principles li + li,
 .skills-list > div + div,
 .award + .award {
-  border-top: 1px solid #ffffff24;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
 .principles small {
+  white-space: nowrap;
   padding-top: 6px;
 }
 .experience-grid,
@@ -550,7 +536,7 @@ main #experience :is(.timeline, .award) p {
   gap: 8px;
 }
 .tags li {
-  background: #ffffff14;
+  background: #213d7510;
   border-radius: 32px;
   padding: 7px 14px;
   font-size: 14px;
@@ -562,7 +548,7 @@ main #experience :is(.timeline, .award) p {
 .project-grid .featured {
   grid-column: 1/-1;
   background:
-    radial-gradient(ellipse at 95% 0%, #34549577, transparent 65%), #121829cc;
+    radial-gradient(ellipse at 95% 0%, #8ac4ff73, transparent 65%), #ffffff99;
 }
 .featured .project-copy {
   padding: clamp(26px, 5vw, 60px);
@@ -584,7 +570,7 @@ main #experience :is(.timeline, .award) p {
   overflow-wrap: anywhere;
 }
 .interests li {
-  background: #12182985;
+  background: #ffffff52;
   box-shadow: inset 0 1px #ffffff22;
 }
 .vision {
@@ -615,7 +601,7 @@ main #experience :is(.timeline, .award) p {
   position: absolute;
   inset: 0 -18px;
   z-index: -1;
-  background: radial-gradient(ellipse closest-side, #794dbf55, transparent);
+  background: radial-gradient(ellipse closest-side, #9264f02e, transparent);
 }
 @keyframes tint {
   from {
@@ -630,11 +616,6 @@ main #experience :is(.timeline, .award) p {
     animation: tint linear both;
     animation-timeline: view();
     animation-range: entry 10% entry 95%;
-  }
-  [data-reduced="false"] .my-color > * {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
   }
 }
 main #beyond {
@@ -702,5 +683,142 @@ main #contact {
 @media (min-width: 641px) {
   .project-grid .featured ~ article:last-child:nth-child(even) {
     grid-column: 1/-1;
+  }
+}
+
+/* Section colors share their boundary stops. Only the empty space between
+   Experience and Skills passes through mid-grey. */
+.portfolio {
+  --ink: #101e43a8;
+  --indigo: #302960b8;
+  --slate: #344e72db;
+  --dawn: #89a9dcbd;
+  --sky: #c4e3ffb8;
+  --ice: #e0efffbf;
+  --pearl: #f9f6ffd9;
+  --bridge: clamp(144px, 24svh, 328px);
+  padding-inline: max(20px, 50% - 492px);
+  overflow-x: clip;
+}
+.portfolio section:not(.hero) {
+  position: relative;
+}
+.portfolio section:not(.hero)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 auto 0 50%;
+  translate: -50% 0;
+  width: 100vw;
+  background: var(--wash);
+}
+#about {
+  --wash: linear-gradient(transparent, var(--ink) 48%, #162454b3);
+}
+#philosophy {
+  --wash: linear-gradient(#162454b3, var(--indigo) 46%, #273460c4);
+}
+main #experience {
+  padding-bottom: calc(var(--bridge) + 52px);
+  --wash: linear-gradient(
+    #273460c4,
+    #283e62ba 50%,
+    var(--slate) calc(100% - var(--bridge)),
+    var(--dawn)
+  );
+}
+main #skills {
+  padding-top: calc(var(--bridge) + 40px);
+  --wash: linear-gradient(var(--dawn), var(--sky) var(--bridge), var(--ice));
+}
+#projects {
+  --wash: linear-gradient(var(--ice), #d3e6ffbc 38%, #eceaffcc 78%, var(--ice));
+}
+#beyond {
+  --wash: linear-gradient(
+    var(--ice),
+    #e7dfffca 30%,
+    #f7edffd4 70%,
+    var(--pearl)
+  );
+}
+#contact {
+  --wash: linear-gradient(var(--pearl), #fffdf9ed);
+}
+.portfolio :is(#skills, #projects, #beyond, #contact) {
+  color: #14213d;
+  --body-ink: #273957;
+  --accent-ink: #304f87;
+}
+.portfolio :is(#projects, #contact) .liquid-glass {
+  background-color: #ffffff78;
+  box-shadow:
+    inset 0 1px 1px #ffffffdf,
+    0 14px 46px #34569215;
+}
+.portfolio :is(#projects, #contact) :is(a, button):hover {
+  color: #194bb2;
+}
+.portfolio :is(#projects, #contact) :focus-visible {
+  outline-color: #194bb2;
+}
+.floating.liquid-glass,
+.motion-settings > button.liquid-glass {
+  background-color: #090f25d9;
+}
+
+@keyframes reveal-content {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) and
+  (animation-range: cover 0px cover 20vh) {
+  [data-reduced="false"]
+    main
+    :is(
+      h2,
+      .intro > *,
+      .traits > li,
+      .principles > li,
+      #experience > p,
+      .timeline li,
+      .subhead,
+      .award,
+      .leadership,
+      .skills-list > div,
+      .project-grid > article,
+      .interests > li,
+      .vision > *,
+      .my-color > *,
+      #contact > :not(h2)
+    ):not(:focus-within) {
+    animation: reveal-content auto cubic-bezier(0.2, 0.65, 0.32, 1) both;
+    animation-timeline: view();
+    animation-range: cover var(--delay-distance, 0px) cover
+      calc(20svh + var(--delay-distance, 0px));
+  }
+  @media (min-width: 641px) {
+    :is(.traits, .interests) > li:nth-child(even),
+    .project-grid > article:nth-child(odd):not(.featured) {
+      --delay-distance: 3svh;
+    }
+  }
+  @media (min-width: 851px) {
+    :is(.traits, .interests) > li:nth-child(3n + 1) {
+      --delay-distance: 0px;
+    }
+    :is(.traits, .interests) > li:nth-child(3n + 2) {
+      --delay-distance: 3svh;
+    }
+    :is(.traits, .interests) > li:nth-child(3n) {
+      --delay-distance: 6svh;
+    }
   }
 }

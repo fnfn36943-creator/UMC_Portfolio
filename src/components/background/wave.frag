@@ -1,4 +1,4 @@
-uniform float uTime, uScrollProgress;
+uniform float uTime, uScrollProgress, uSkillsTop;
 uniform vec2 uResolution, uPointer;
 uniform vec4 uTextBounds[3];
 
@@ -45,5 +45,10 @@ void main(){
    limit = min(limit, mix(i==1 ? .35 : .42, 1.25, fade));
  }
  col *= min(1.,limit/max(peak,.001));
+ // Shade each pixel by its position relative to the start of Skills.
+ float daylight = smoothstep(-.22, .22, 1. - uv.y - uSkillsTop);
+ vec3 sky = mix(vec3(.37,.49,.81),vec3(.60,.53,.84),uv.x);
+ vec3 lit = sky + glass * vec3(2.4,1.7,1.2) + .42*glass.b;
+ col = mix(col, min(lit,vec3(1.)), daylight);
  gl_FragColor=vec4(col,1.);
 }

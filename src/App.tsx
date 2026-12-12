@@ -92,7 +92,7 @@ export default function App() {
         <div inert={!ready} onClick={scrollToAbout}>
           <FloatingNav />
           <MotionSettings {...motion} />
-          <main className="relative z-10 max-w-5xl mx-auto px-5">
+          <main className="portfolio relative z-10">
             <HeroSection />
             <AboutSection />
             <PhilosophySection />

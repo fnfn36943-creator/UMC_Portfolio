@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 const traits = [
   [
     "Curiosity",
@@ -32,18 +31,6 @@ const traits = [
   ],
 ];
 export default function AboutSection() {
-  const grid = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      for (const e of entries)
-        if (e.isIntersecting) {
-          e.target.classList.add("arrived");
-          observer.unobserve(e.target);
-        }
-    });
-    for (const el of grid.current!.children) observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
   return (
     <section id="about" tabIndex={-1}>
       <h2>About Me</h2>
@@ -60,7 +47,7 @@ export default function AboutSection() {
           순간도 즐깁니다.
         </p>
       </div>
-      <ul className="traits" ref={grid}>
+      <ul className="traits">
         {traits.map(([name, title, desc]) => (
           <li
             key={name}
