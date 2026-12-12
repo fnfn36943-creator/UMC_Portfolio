@@ -45,6 +45,10 @@
 ## 4. 전경 섹션 인터랙션 명세
 
 * **플로팅 헤더 (`FloatingNav`):** `useScroll`과 `useMotionValueEvent`로 스크롤 방향을 감지해 아래로 스크롤 시(`120px` 초과) 상단으로 부드럽게 숨기고, 위로 스크롤하거나 헤더 내부 요소에 포커스가 있을 때 즉시 복귀한다.
-* **Hero 시퀀스 (`HeroSection`):** 초기 진입 시 중앙 헤드라인의 블러가 걷히며 등장한 뒤 중앙 대표 프로젝트 카드가 순차 부상한다.
-* **About 타임라인 (`AboutSection`):** `useScroll`과 `useTransform`으로 경력 타임라인 세로 진행선의 `scaleY`를 스크롤 진행률에 동기화한다.
+* **Hero 시퀀스 (`HeroSection`):** 초기 진입 시 중앙 헤드라인의 블러가 걷히며 등장한다. About과 하단 화살표 모두 1.2초 동안 About까지 이동한다.
+* **Experience 타임라인 (`ExperienceSection`):** `useScroll`과 `useTransform`으로 경력 타임라인 세로 진행선의 `scaleY`를 스크롤 진행률에 동기화한다.
 * **Projects 카드 (`ProjectsSection`):** 무경계 글래스 카드 호버 시 미세한 상단 부상과 내부 하이라이트 강조 효과를 적용한다(Tailwind `transition-all`과 `motion` 속성 중복 금지).
+
+* About 키워드는 화면 진입 시 순서대로 나타난다. 정밀 포인터에서는 카드 표면의 반사가 포인터를 따른다.
+* My Color 문장은 순서대로 등장하며 스크롤에 맞춰 배경에 보랏빛이 더해진다. 모션 축소에서는 순차 효과와 포인터 반사를 생략하고 문장 전체를 즉시 표시한다.
+* 첫 화면 이후에도 밝은 물결 위에 놓인 본문과 섹션 제목의 대비를 보호한다.
