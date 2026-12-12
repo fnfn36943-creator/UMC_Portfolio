@@ -142,20 +142,21 @@ section {
   opacity: 0;
 }
 .scroll-cue span {
-  width: 2px;
+  width: 18px;
   height: clamp(36px, 6svh, 60px);
-  background: linear-gradient(#b4ceff77, currentColor);
+  background: linear-gradient(#b4ceff77, #d2def566);
   overflow: hidden;
-}
-.scroll-cue::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  width: 13px;
-  height: 13px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
+  /* One silhouette lets the same light sweep cross the shaft and both wings. */
+  clip-path: polygon(
+    8px 0, 10px 0,
+    10px calc(100% - 4px),
+    16.5px calc(100% - 10.5px),
+    100% calc(100% - 9px),
+    50% 100%,
+    0 calc(100% - 9px),
+    1.5px calc(100% - 10.5px),
+    8px calc(100% - 4px)
+  );
 }
 [data-reduced="false"] .scroll-cue {
   transition: opacity 250ms ease-out;
@@ -164,7 +165,7 @@ section {
   content: "";
   display: block;
   height: 60%;
-  background: linear-gradient(transparent, #8adfff 70%, white);
+  background: linear-gradient(transparent, #8adfff80 60%, #e2f5ffad 80%, transparent);
   animation: scroll-light 2s ease-in-out infinite;
 }
 [data-ready="true"][data-reduced="false"] .scroll-cue[inert] span::after {
