@@ -142,10 +142,20 @@ section {
   opacity: 0;
 }
 .scroll-cue span {
-  width: 1px;
+  width: 2px;
   height: clamp(36px, 6svh, 60px);
-  background: linear-gradient(#b4ceff88, #b4ceff22);
+  background: linear-gradient(#b4ceff77, currentColor);
   overflow: hidden;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  width: 13px;
+  height: 13px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
 }
 [data-reduced="false"] .scroll-cue {
   transition: opacity 250ms ease-out;
