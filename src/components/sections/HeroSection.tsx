@@ -62,7 +62,7 @@ export default function HeroSection({ notify }: { notify: () => void }) {
       </h1>
       {featured && (
         <div className="max-w-md mt-10">
-          <ProjectCard project={featured} notify={notify} />
+          <ProjectCard project={featured} notify={notify} loading="eager" />
         </div>
       )}
       <ScrollCue />

@@ -1,14 +1,25 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { career, introduction, skills } from "../../data/career";
 import GlassCard from "../common/GlassCard";
-export default function AboutSection() {
-  const section = useRef<HTMLElement>(null);
+
+function TimelineProgress({ section }: { section: RefObject<HTMLElement | null> }) {
+  const line = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start end", "center center"],
   });
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  function update(value: number) {
+    if (line.current) line.current.style.transform = `scaleY(${value})`;
+  }
+  useLayoutEffect(() => update(scaleY.get()), [scaleY]);
+  useMotionValueEvent(scaleY, "change", update);
+  return <div ref={line} aria-hidden="true" className="progress" />;
+}
+
+export default function AboutSection() {
+  const section = useRef<HTMLElement>(null);
   return (
     <section
       ref={section}
@@ -20,11 +31,7 @@ export default function AboutSection() {
       {introduction && <p>{introduction}</p>}
       {career.length > 0 && (
         <div className="timeline">
-          <motion.div
-            aria-hidden="true"
-            className="progress"
-            style={{ scaleY }}
-          />
+          <TimelineProgress section={section} />
           <ol>
             {career.map((item) => (
               <li key={item.id}>

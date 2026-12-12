@@ -5,9 +5,11 @@ import GlassCard from "../common/GlassCard";
 export function ProjectCard({
   project,
   notify,
+  loading = "lazy",
 }: {
   project: Project;
   notify: () => void;
+  loading?: "lazy" | "eager";
 }) {
   const [broken, setBroken] = useState(false);
   const url = project.links.demo || project.links.github;
@@ -18,7 +20,7 @@ export function ProjectCard({
           <img
             src={project.thumbnailUrl}
             alt={project.thumbnailAlt}
-            loading={project.featured ? "eager" : "lazy"}
+            loading={loading}
             decoding="async"
             onError={() => setBroken(true)}
           />
