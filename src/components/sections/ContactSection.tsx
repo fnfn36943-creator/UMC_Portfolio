@@ -8,6 +8,7 @@ export default function ContactSection({
 }) {
   const [failed, setFailed] = useState(false);
   const { email, github, blog } = contact;
+  const profileStart = github ? github.lastIndexOf("/") + 1 : 0;
   async function copy() {
     if (!email) return;
     try {
@@ -31,15 +32,25 @@ export default function ContactSection({
         걸 수 있고, 일을 맡기면 마음이 놓이는 친절한 이웃처럼요.
       </p>
       <GlassCard>
-        <div className="p-8 flex flex-wrap justify-center gap-6">
+        <div className="flex flex-col items-center gap-4 px-4 py-8 sm:px-8">
           {email && (
-            <button onClick={copy} className="break-all">
-              {email} · 복사
+            <button onClick={copy} className="break-all text-sm sm:text-base">
+              <span className="font-semibold">{email}</span>{" "}
+              <span className="inline-block">· 복사</span>
             </button>
           )}
           {github && (
-            <a href={github} target="_blank" rel="noopener noreferrer">
-              GitHub ↗
+            <a
+              className="max-w-full font-semibold"
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {github.slice(0, profileStart)}
+              <wbr />
+              <span className="inline-block">
+                {github.slice(profileStart)} ↗
+              </span>
             </a>
           )}
           {blog && (
