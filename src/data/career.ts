@@ -6,7 +6,8 @@ export const career: CareerItem[] = [
     period: "2025.01 — 2025.12",
     organization: "MIT 동아리",
     role: "회장",
-    summary: "한 해 동안 동아리 회장을 맡았습니다.",
+    summary:
+      "한 해 동안 동아리 회장을 맡았습니다. 동양 EXPO에서는 스마트 웨어러블 프로젝트를 혼자 마무리해 장려상을 받았습니다.",
   },
   {
     id: "web",
@@ -14,22 +15,22 @@ export const career: CareerItem[] = [
     organization: "UMC 10th",
     role: "Web",
     summary:
-      "다른 학교의 기획자, 디자이너, 백엔드 개발자와 대학생 통학 동선을 활용한 배달 서비스 Passro를 개발했습니다.",
+      "다른 학교의 기획자, 디자이너, 백엔드 개발자와 대학생 통학 동선을 활용한 배달 서비스 Passro를 개발했습니다. 웹 팀장으로 프론트엔드 설계와 구현을 맡았습니다.",
   },
   {
     id: "som",
     period: "2026.05.09",
     organization: "SOMKATHON",
     role: "PM",
-    summary: "밈학당을 기획하고 발표했습니다.",
+    summary: "PM으로 밈학당 프로젝트를 총괄하고 기획과 발표를 맡았습니다.",
   },
   {
     id: "mobile",
-    period: "11th",
-    organization: "UMC",
-    role: "Mobile 지원",
+    period: "2026.08 — 현재",
+    organization: "UMC 11th",
+    role: "PE Mobile Part 챌린저",
     summary:
-      "첫 모바일 팀 프로젝트에 도전하고 싶어 Flutter와 Dart를 공부하고 있습니다.",
+      "PE Mobile Part에 챌린저로 참여해 Flutter와 Dart를 공부하고 있습니다.",
   },
 ];
 export const awards = [
