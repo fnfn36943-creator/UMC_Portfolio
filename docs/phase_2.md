@@ -19,7 +19,7 @@
 
 ## 2. 디렉토리 아키텍처 (경량화 반영)
 
-북마크·필터·모달 관련 파일을 제거하고 로딩 페이지, 배경 레이어 경계, 토스트 알림 중심으로 구조를 단순화한다.
+프로젝트 영역은 분야 필터와 카드 목록, 상세 모달로 나눈다. 양방향 무한 스크롤과 모션 축소용 페이지네이션은 같은 데이터와 모달을 사용한다.
 
 ```text
 src/
@@ -41,7 +41,10 @@ src/
 │       ├── ExperienceSection.tsx  # 활동, 리더십과 수상
 │       ├── SkillsSection.tsx      # 기술과 학습 분야
 │       ├── BeyondSection.tsx      # 취미, 목표, My Color
-│       ├── ProjectsSection.tsx    # 무경계 글래스 프로젝트 그리드 (외부 링크 / 토스트 안내)
+│       ├── ProjectsSection.tsx    # 프로젝트 필터, 그리드와 페이지네이션
+│       ├── ProjectFlowRow.tsx     # 무한 스크롤과 일시정지, 드래그 처리
+│       ├── ProjectDialog.tsx      # 카드에서 확장되는 상세 모달과 공개 링크
+│       ├── ProjectDialog.css      # 상세 모달과 열기 버튼 스타일
 │       └── ContactSection.tsx     # 이메일 원클릭 복사(실패 폴백 포함) 및 소셜 링크
 ├── data/
 │   ├── projects.ts                # 프로젝트 정적 데이터
@@ -61,7 +64,7 @@ src/
 ## 3. 전역 데이터 및 상태 계약 (`R03`, `R04`)
 
 ### 3.1 정적 도메인 타입 (`src/types/portfolio.ts`)
-* `Project`: `id`, `title`, `subtitle?`, `tagline`, `period?`, `techStack`, `thumbnailUrl?`, `thumbnailAlt?`, `contribution?`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
+* `Project`: `id`, `title`, `subtitle?`, `tagline`, `categories(ProjectCategory[])`, `period?`, `techStack`, `thumbnailUrl?`, `thumbnailAlt?`, `contribution?`, `challenge?`, `learning?`, `featured?(boolean)`, `links({ demo?: string; github?: string })`
 * `CareerItem`: `id`, `period`, `role`, `organization`, `summary`
 * `SkillGroup`: `category(string)`, `skills(string[])`
 * `ReducedMotionPreference`: `"system" | "reduce" | "no-preference"`
