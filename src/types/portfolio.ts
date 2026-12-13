@@ -1,10 +1,14 @@
+export type ProjectCategory = "Web" | "AI" | "Hardware" | "Application";
 export type Project = {
   id: string;
   title: string;
+  categories: ProjectCategory[];
   subtitle?: string;
   tagline: string;
   period?: string;
   contribution?: string;
+  challenge?: string;
+  learning?: string;
   techStack: string[];
   thumbnailUrl?: string;
   thumbnailAlt?: string;
