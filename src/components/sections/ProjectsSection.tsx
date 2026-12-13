@@ -24,7 +24,7 @@ const ordered = featured ? [featured, ...others] : projects;
 
 type Filter = "All" | ProjectCategory;
 const filters = (
-  ["All", "Web", "AI", "Hardware", "Application"] as const
+  ["All", "Web", "Application", "AI", "Hardware"] as const
 ).filter(
   (field) =>
     field === "All" || projects.some((p) => p.categories.includes(field)),

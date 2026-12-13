@@ -147,6 +147,9 @@ export default function ProjectDialog({
                 {[project.subtitle, project.period].filter(Boolean).join(" · ")}
               </small>
             )}
+            {project.team && (
+              <small className="mt-1 block">팀 구성 · {project.team}</small>
+            )}
             {project.techStack.length > 0 && (
               <ul className="tags">
                 {project.techStack.map((t) => (
