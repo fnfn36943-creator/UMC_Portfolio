@@ -30,7 +30,8 @@
 * **공개 주소 설정:** 도메인 확정 후 Vercel의 `VITE_SITE_URL`에 경로가 없는 HTTPS 주소를 설정한다. 로컬에서는 `.env.local`로 검증할 수 있다. 주소가 없으면 canonical과 `og:url`을 생략한다. 주소와 `public/og-image.png`가 모두 있으면 공유 이미지 절대 URL을 생성한다. 이미지가 있으면 빌드 시 PNG 헤더와 가로·세로 크기를 검사한다.
 * **자동 용량 검사:** `npm run build`의 `postbuild` 단계에서 `scripts/check-bundle.mjs`가 초기 JS 예산과 3D 청크 분리 여부를 검사한다. 검사에 실패하면 빌드 명령도 실패한다.
 
-* **빌드 설정:** Vercel에 Git 저장소를 연결하고 프로덕션 브랜치를 `main`으로 지정하면 푸시 시 자동 배포된다. 빌드 명령어는 `npm run build` (`tsc -b && vite build`), 출력 디렉토리는 `dist/`, 빌드 Node.js 버전은 [Phase 2](phase_2.md)와 동일하게 `24.x`로 설정한다.
+* **배포 경로:** [GitHub Actions 워크플로](../.github/workflows/deploy.yml)가 `main`에 푸시할 때 Vercel의 `programingas-projects/umc-portfolio` 프로젝트로 배포한다. PR 병합도 포함한다. 배포 단계에서만 프로젝트 전용 GitHub Actions 시크릿 `UMC_VERCEL_TOKEN`을 사용한다. 시크릿이 없으면 배포가 중단된다.
+* **빌드 설정:** 앱 소스와 빌드 설정만 전송한다. Vercel에서 Node.js `24.x`와 `npm run build`로 빌드하고 `dist/`를 게시한다. 배포 후 CLI로 [공개 주소](https://umc-portfolio-beige.vercel.app/)의 응답을 확인한다.
 * **라우팅 처리 (`vercel.json`):** 단일 페이지 해시 앵커(`#about`, `#philosophy`, `#experience`, `#skills`, `#projects`, `#beyond`, `#contact`) 기반 탐색을 기본으로 하되, 추후 서브 경로 확장을 대비한 SPA 리라이트 규칙을 포함한다.
 
 ---

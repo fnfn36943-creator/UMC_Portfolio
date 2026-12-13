@@ -1,0 +1,38 @@
+name: Deploy portfolio to Vercel
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: umc-portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Prepare deployment files
+        run: |
+          npm install --global vercel@69.1.0
+          mkdir -p "$RUNNER_TEMP/portfolio"
+          git archive HEAD src public scripts index.html package.json package-lock.json \
+            'tsconfig*.json' vite.config.ts vercel.json | tar -x -C "$RUNNER_TEMP/portfolio"
+      - name: Deploy and verify production
+        env:
+          VERCEL_TOKEN: ${{ secrets.UMC_VERCEL_TOKEN }}
+        run: |
+          : "${VERCEL_TOKEN:?Missing UMC_VERCEL_TOKEN}"
+          vercel deploy "$RUNNER_TEMP/portfolio" --prod --yes --verify \
+            --project prj_35kpG41a1qQTxLJ35KAenn1OobyY --scope programingas-projects \
+            --meta githubCommitSha="$GITHUB_SHA"
