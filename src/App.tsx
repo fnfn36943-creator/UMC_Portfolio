@@ -68,7 +68,6 @@ export default function App() {
   function notify(message: string) {
     setToast({ id: ++sequence.current, message, tone: "info" });
   }
-  const privateProject = () => notify("공개된 프로젝트 링크가 없습니다");
   return (
     <MotionConfig reducedMotion={motion.reduced ? "always" : "never"}>
       <div data-reduced={motion.reduced} data-ready={ready}>
@@ -83,7 +82,7 @@ export default function App() {
             <PhilosophySection />
             <ExperienceSection />
             <SkillsSection />
-            <ProjectsSection notify={privateProject} />
+            <ProjectsSection reduced={motion.reduced} />
             <BeyondSection />
             <ContactSection notify={notify} />
           </main>
