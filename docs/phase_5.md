@@ -20,7 +20,7 @@
 ## 2. SEO 및 소셜 공유(Open Graph) 설정 (`index.html`, `R13`)
 
 * **문서 언어 및 기본 메타:** `<html lang="ko">`로 설정하고, 한국어 페이지 타이틀, 한 줄 메타 설명(`120자` 이내), 캐노니컬 URL(`<link rel="canonical">`)을 명시한다.
-* **절대 경로 OG 이미지:** 출시 전에 Vercel 공개 URL과 Liquid Glass 디자인 기준의 OG 이미지(`1200×630px`)를 확정한다. 확정된 이미지를 `public/og-image.png`에 배치하고 공개 URL을 기준으로 `og:image` 및 `twitter:image`의 절대 URL을 등록한다. 배포 후 캐노니컬 URL과 이미지 응답을 확인한다.
+* **절대 경로 OG 이미지:** CS 심볼과 어두운 네이비에서 아이스 블루로 이어지는 물결을 담은 My Color 이미지(`1200×630px`)를 `public/og-image.png`에 배치했다. Vercel 공개 URL이 확정되면 해당 주소를 기준으로 `og:image` 및 `twitter:image`의 절대 URL을 등록한다. 배포 후 캐노니컬 URL과 이미지 응답을 확인한다.
 * **초기 배경 FOUC 방지:** CSS 로드 전 흰 화면 깜빡임을 막기 위해 `html, body` 기본 배경색을 `#07070B`로 인라인 고정한다.
 
 ---
